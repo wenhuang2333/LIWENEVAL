@@ -51,7 +51,7 @@ Or run the native full CLI against fixture files:
 
 ## DeepSeek Harness Plugin (`LIWENEVAL-dsh`)
 
-Embed LIWENEVAL directly inside [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh >=0.2.2 <0.3.0`) via the companion zero-build bundle [wenhuang2333/LIWENEVAL-dsh](https://github.com/wenhuang2333/LIWENEVAL-dsh):
+Embed LIWENEVAL directly inside [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh >=0.2.2-rc.2 <0.3.0`) via the companion zero-build bundle [wenhuang2333/LIWENEVAL-dsh](https://github.com/wenhuang2333/LIWENEVAL-dsh):
 
 ```bash
 # npm (recommended — lowercase package name)

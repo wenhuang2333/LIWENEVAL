@@ -51,7 +51,7 @@ bash scripts/check_all.sh
 
 ## DeepSeek Harness 插件（`LIWENEVAL-dsh`）
 
-可通过配套的零编译 Bundle 插件 [wenhuang2333/LIWENEVAL-dsh](https://github.com/wenhuang2333/LIWENEVAL-dsh) 将 LIWENEVAL 原位嵌入 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（`dsh >=0.2.2 <0.3.0`）：
+可通过配套的零编译 Bundle 插件 [wenhuang2333/LIWENEVAL-dsh](https://github.com/wenhuang2333/LIWENEVAL-dsh) 将 LIWENEVAL 原位嵌入 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（`dsh >=0.2.2-rc.2 <0.3.0`）：
 
 ```bash
 # 通过 npm 安装（推荐，包名须全小写）
