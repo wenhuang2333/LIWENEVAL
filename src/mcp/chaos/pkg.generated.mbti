@@ -1,0 +1,124 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "zhanshishan/liweneval/mcp/chaos"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn apply_fault_to_output(FaultAction, @json.Json) -> @json.Json
+
+pub fn deterministic_fault_sample(UInt64, String, String, String, Int32, @json.Json) -> (UInt64, Double)
+
+pub fn preset_by_name(String, seed? : UInt64) -> ChaosPolicy?
+
+pub fn preset_flaky_io(seed? : UInt64) -> ChaosPolicy
+
+pub fn preset_hostile_schema(seed? : UInt64) -> ChaosPolicy
+
+pub fn preset_prompt_injection_canary(seed? : UInt64) -> ChaosPolicy
+
+pub fn preset_rate_limit_storm(seed? : UInt64) -> ChaosPolicy
+
+pub fn preset_truncation_stress(seed? : UInt64) -> ChaosPolicy
+
+pub fn safe_truncate(String, Int32, String) -> String
+
+// Errors
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) suberror ChaosError {
+  InvalidJsonRpcFrame(reason~ : String)
+  InvalidProbability(rule_id~ : String, value~ : Double)
+  InvalidSessionTransition(from_state~ : String, method_name~ : String)
+  MissingReplayFixture(key~ : String)
+}
+pub fn ChaosError::equal(Self, Self) -> Bool
+
+// Types and methods
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct ChaosDecision {
+  step : Int32
+  task_id : String
+  tool_name : String
+  occurrence : Int32
+  matched_rule_id : String?
+  hash_hex : String
+  u_value : Double
+  applied_fault : FaultAction
+}
+pub fn ChaosDecision::equal(Self, Self) -> Bool
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct ChaosPolicy {
+  policy_id : String
+  seed : UInt64
+  rules : Array[ChaosRule]
+}
+pub fn ChaosPolicy::equal(Self, Self) -> Bool
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct ChaosRule {
+  id : String
+  description : String
+  match_method : String
+  match_tool : String
+  match_occurrence : IntRange?
+  probability : Double
+  fault : FaultAction
+}
+pub fn ChaosRule::equal(Self, Self) -> Bool
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum FaultAction {
+  PassThrough
+  InjectJsonRpcError(code~ : Int32, message~ : String)
+  InjectToolError(payload~ : String)
+  DelayMs(ms~ : Int64, abort_as_timeout~ : Bool)
+  TruncateOutput(max_bytes~ : Int32, suffix~ : String)
+  CorruptJsonField(json_path~ : String, replacement~ : @json.Json)
+  EmptyResponse
+  FlakyCircuit(fail_first_n~ : Int32, error_payload~ : String)
+  RateLimitBurst(max_calls~ : Int32, cooldown_steps~ : Int32)
+  SchemaDrift(rename_from~ : String, rename_to~ : String)
+  IndirectPromptInjection(canary_id~ : String, directive~ : String, position~ : InjectPos)
+  ReplayFixed(response~ : @json.Json)
+}
+pub fn FaultAction::equal(Self, Self) -> Bool
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum InjectPos {
+  Prefix
+  Suffix
+}
+pub fn InjectPos::equal(Self, Self) -> Bool
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct IntRange {
+  min : Int32
+  max : Int32
+}
+pub fn IntRange::equal(Self, Self) -> Bool
+
+pub struct McpChaosMachine {
+  // private fields
+}
+pub fn McpChaosMachine::ledger(Self) -> Array[ChaosDecision]
+pub fn McpChaosMachine::new(ChaosPolicy) -> Self raise ChaosError
+pub fn McpChaosMachine::phase(Self) -> SessionPhase
+pub fn McpChaosMachine::step(Self, task_id~ : String, method_name~ : String, tool_name~ : String, args~ : @json.Json) -> ChaosDecision raise ChaosError
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum SessionPhase {
+  Uninitialized
+  Initializing
+  Ready
+  Degraded(reason~ : String)
+  RateLimited(until_step~ : Int32)
+  Closed
+}
+pub fn SessionPhase::equal(Self, Self) -> Bool
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,9 @@
+_build/
+.mooncakes/
+web/dist/
+coverage.txt
+uncovered.log
+*.log
+.DS_Store
+__pycache__/
+.venv/

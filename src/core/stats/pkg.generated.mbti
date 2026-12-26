@@ -1,0 +1,146 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "zhanshishan/liweneval/core/stats"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn analytic_cluster_stats(ArrayView[TaskCluster]) -> AnalyticClusterStats raise StatsError
+
+pub fn benjamini_hochberg(ArrayView[Double]) -> Array[Double] raise StatsError
+
+pub fn betainc_reg(Double, Double, Double) -> Double
+
+pub fn clopper_pearson_ci(Int32, Int32, alpha? : Double) -> (Double, Double) raise StatsError
+
+pub fn cluster_bca_bootstrap_diff(ArrayView[Double], resamples? : Int32, alpha? : Double, seed? : UInt64) -> ConfidenceInterval raise StatsError
+
+pub fn cluster_bca_bootstrap_single(ArrayView[Double], resamples? : Int32, alpha? : Double, seed? : UInt64) -> ConfidenceInterval raise StatsError
+
+pub fn compute_mde(ArrayView[Double], alpha? : Double, power? : Double) -> Double raise StatsError
+
+pub fn erf(Double) -> Double
+
+pub fn erfc(Double) -> Double
+
+pub fn evaluate_pareto_gate(has_critical_safety_violation~ : Bool, quality_delta~ : Double, quality_q_value~ : Double, quality_ci_upper~ : Double, quality_ci_lower~ : Double, cost_ratio_increase~ : Double, max_cost_ratio~ : Double, alpha~ : Double, equivalence_margin~ : Double) -> GateDecision
+
+pub fn holm_bonferroni(ArrayView[Double]) -> Array[Double] raise StatsError
+
+pub fn ln_gamma(Double) -> Double
+
+pub fn mcnemar_test(Int32, Int32) -> McNemarResult raise StatsError
+
+pub fn neumaier_sum(ArrayView[Double]) -> Double
+
+pub fn normal_cdf(Double) -> Double
+
+pub fn normal_inv_cdf(Double) -> Double
+
+pub fn paired_permutation_test(ArrayView[Double], resamples? : Int32, seed? : UInt64) -> Double raise StatsError
+
+pub fn pass_at_k_cluster(ArrayView[TaskCluster], Int32) -> Double raise StatsError
+
+pub fn pass_at_k_single(Int32, Int32, Int32) -> Double raise StatsError
+
+pub fn pass_pow_k_plugin_cluster(ArrayView[TaskCluster], Int32) -> Double raise StatsError
+
+pub fn pass_pow_k_plugin_single(Int32, Int32, Int32) -> Double raise StatsError
+
+pub fn pass_pow_k_umvue_cluster(ArrayView[TaskCluster], Int32) -> Double raise StatsError
+
+pub fn pass_pow_k_umvue_single(Int32, Int32, Int32) -> Double raise StatsError
+
+pub fn splitmix64(UInt64) -> UInt64
+
+pub fn tasks_needed_for_margin(Double, Double, alpha? : Double, power? : Double) -> Int32 raise StatsError
+
+pub fn tost_equivalent(ArrayView[Double], Double, alpha? : Double, resamples? : Int32, seed? : UInt64) -> Bool raise StatsError
+
+pub fn u64_to_unit_double(UInt64) -> Double
+
+pub fn wilson_score_ci(Int32, Int32, alpha? : Double) -> (Double, Double) raise StatsError
+
+// Errors
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) suberror StatsError {
+  InsufficientSamples(required~ : Int32, actual~ : Int32)
+  InvalidParameter(name~ : String, reason~ : String)
+  UnalignedTaskIds(only_in_baseline~ : Array[String], only_in_candidate~ : Array[String])
+  NonFiniteValue(context~ : String)
+}
+pub fn StatsError::equal(Self, Self) -> Bool
+
+// Types and methods
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct AnalyticClusterStats {
+  task_count : Int32
+  total_trials : Int32
+  task_mean : Double
+  cluster_se : Double
+  icc : Double
+  deff : Double
+  effective_n : Double
+}
+pub fn AnalyticClusterStats::equal(Self, Self) -> Bool
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) enum CiMethod {
+  ClusterBCa
+  FallbackClusterPercentile
+  DegenerateZeroVariance
+  InsufficientTasks
+}
+pub fn CiMethod::equal(Self, Self) -> Bool
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct ConfidenceInterval {
+  estimate : Double
+  lower : Double
+  upper : Double
+  method_used : CiMethod
+}
+pub fn ConfidenceInterval::equal(Self, Self) -> Bool
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) enum GateDecision {
+  FailSafetyInvariant
+  FailRegression
+  FailCostOrLatencyBudget
+  WarnTradeoff
+  WarnInconclusive
+  PassImproved
+  PassEquivalent
+}
+pub fn GateDecision::equal(Self, Self) -> Bool
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct McNemarResult {
+  b_regressions : Int32
+  c_fixes : Int32
+  p_exact : Double
+  p_mid : Double
+  chi2_cc : Double
+}
+pub fn McNemarResult::equal(Self, Self) -> Bool
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct TaskCluster {
+  task_id : String
+  trials : Array[Double]
+}
+pub fn TaskCluster::equal(Self, Self) -> Bool
+
+pub struct Xoshiro256PlusPlus {
+  // private fields
+}
+pub fn Xoshiro256PlusPlus::from_seed(UInt64) -> Self
+pub fn Xoshiro256PlusPlus::next_double(Self) -> Double
+pub fn Xoshiro256PlusPlus::next_index(Self, Int32) -> Int32
+pub fn Xoshiro256PlusPlus::next_u64(Self) -> UInt64
+
+// Type aliases
+
+// Traits

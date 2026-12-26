@@ -1,0 +1,12 @@
+import {
+  "moonbitlang/core/builtin",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/hashmap",
+  "moonbitlang/core/json",
+  "zhanshishan/liweneval/core/trace",
+  "zhanshishan/liweneval/core/ltlf",
+  "zhanshishan/liweneval/core/graders",
+  "zhanshishan/liweneval/mcp/chaos",
+  "zhanshishan/liweneval/ports",
+  "zhanshishan/liweneval/report",
+}

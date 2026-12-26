@@ -1,0 +1,72 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "zhanshishan/liweneval/ports"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+
+// Errors
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) suberror PortError {
+  TransportError(message~ : String)
+  ProviderError(message~ : String)
+  SchemaCompileError(message~ : String)
+  CassetteNotFound(key~ : String)
+}
+pub fn PortError::equal(Self, Self) -> Bool
+
+// Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct McpFrame {
+  id : String?
+  method_name : String
+  params : @json.Json
+}
+pub fn McpFrame::equal(Self, Self) -> Bool
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct McpReply {
+  id : String?
+  result : @json.Json?
+  error_code : Int32?
+  error_message : String?
+  is_tool_error : Bool
+  latency_ms : Int64
+}
+pub fn McpReply::equal(Self, Self) -> Bool
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct SchemaViolation {
+  instance_path : String
+  schema_path : String
+  message : String
+}
+pub fn SchemaViolation::equal(Self, Self) -> Bool
+
+// Type aliases
+
+// Traits
+pub(open) trait CassetteStore {
+  fn lookup(Self, String) -> @json.Json?
+  fn record(Self, String, @json.Json) -> Unit raise PortError
+}
+
+pub(open) trait LlmProvider {
+  fn model_name(Self) -> String
+  fn complete(Self, String, Array[@json.Json]) -> @json.Json raise PortError
+}
+
+pub(open) trait McpTransport {
+  fn send(Self, McpFrame) -> McpReply raise PortError
+}
+
+pub(open) trait SchemaValidator {
+  fn validate(Self, @json.Json, @json.Json) -> Array[SchemaViolation] raise PortError
+}
+
+pub(open) trait TokenCounter {
+  fn count_tokens(Self, String) -> Int32
+}

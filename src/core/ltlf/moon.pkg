@@ -1,0 +1,12 @@
+import {
+  "moonbitlang/core/builtin",
+  "moonbitlang/core/hashmap",
+  "zhanshishan/liweneval/core/trace",
+  "zhanshishan/liweneval/core/expr",
+}
+
+import {
+  "moonbitlang/core/quickcheck",
+  "moonbitlang/core/bench",
+  "moonbitlang/core/debug",
+} for "test"

@@ -1,0 +1,224 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "zhanshishan/liweneval/core/trace"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn canonical_json(@json.Json) -> String
+
+pub fn canonical_json_hash(@json.Json) -> UInt64
+
+pub fn canonicalize_json(@json.Json, RedactionConfig) -> @json.Json
+
+pub fn canonicalize_trace(Trace, RedactionConfig) -> Trace
+
+pub fn compute_summary(Array[TraceEvent], passed_oracle? : Bool?) -> TraceSummary
+
+pub fn detect_format(@json.Json) -> TraceFormat
+
+pub fn diff_json(@json.Json, @json.Json, prefix? : String) -> Array[JsonDelta]
+
+pub fn diff_traces(Trace, Trace, granularity? : DiffGranularity) -> TraceDiff
+
+pub fn fnv1a_64(String) -> UInt64
+
+pub fn import_jsonl(StringView, format? : TraceFormat) -> Array[Trace] raise TraceError
+
+pub fn import_trace(StringView, format? : TraceFormat) -> Trace raise TraceError
+
+pub fn redact_secrets_text(String) -> String
+
+pub fn scrub_json(@json.Json, CanonicalizeConfig) -> @json.Json
+
+pub fn siphash_2_4(UInt64, UInt64, String) -> UInt64
+
+// Errors
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) suberror TraceError {
+  InvalidJson(message~ : String)
+  UnsupportedFormat(format~ : String)
+  EmptyTrace(trace_id~ : String)
+  NonMonotonicSeq(prev~ : Int32, current~ : Int32)
+  MissingField(path~ : String, field~ : String)
+  SchemaMismatch(expected~ : String, actual~ : String)
+}
+pub fn TraceError::equal(Self, Self) -> Bool
+
+// Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct CanonicalizeConfig {
+  strip_fields : Array[String]
+  normalize_path_prefixes : Array[(String, String)]
+}
+pub fn CanonicalizeConfig::default_config() -> Self
+pub fn CanonicalizeConfig::equal(Self, Self) -> Bool
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum DiffGranularity {
+  ExactArgs
+  ToolNameOnly
+}
+pub fn DiffGranularity::equal(Self, Self) -> Bool
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum EventKind {
+  SystemPrompt(content~ : String)
+  UserPrompt(content~ : String)
+  LlmTurn(text~ : String, reasoning~ : String?, prompt_tokens~ : Int32, completion_tokens~ : Int32, cached_tokens~ : Int32, cost_usd~ : Double, latency_ms~ : Int64, finish_reason~ : String)
+  ToolCall(call_id~ : String, tool~ : String, args~ : @json.Json, server~ : String?)
+  ToolResult(call_id~ : String, tool~ : String, status~ : ToolStatus, output~ : @json.Json, duration_ms~ : Int64)
+  McpNotification(method_name~ : String, params~ : @json.Json)
+  AgentFinish(outcome~ : Outcome, final_answer~ : String?)
+}
+pub fn EventKind::equal(Self, Self) -> Bool
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) enum JsonDelta {
+  Added(path~ : String, new_val~ : @json.Json)
+  Removed(path~ : String, old_val~ : @json.Json)
+  Changed(path~ : String, old_val~ : @json.Json, new_val~ : @json.Json)
+}
+pub fn JsonDelta::equal(Self, Self) -> Bool
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum Outcome {
+  Success
+  GracefulAbort(reason~ : String)
+  Failed(reason~ : String)
+  BudgetExceeded(kind~ : String)
+  GuardrailAborted(rule_name~ : String, step~ : Int32)
+}
+pub fn Outcome::equal(Self, Self) -> Bool
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct RedactionConfig {
+  redact_secrets : Bool
+  replace_uuids : Bool
+  strip_fields : Array[String]
+  normalize_path_prefixes : Array[(String, String)]
+}
+pub fn RedactionConfig::default_config() -> Self
+pub fn RedactionConfig::equal(Self, Self) -> Bool
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum ToolStatus {
+  Ok
+  ToolError(code~ : Int32?, message~ : String)
+  Timeout(elapsed_ms~ : Int64)
+  PermissionDenied(reason~ : String)
+  ChaosInjected(rule_id~ : String, fault_kind~ : String, hash_hex~ : String)
+}
+pub fn ToolStatus::equal(Self, Self) -> Bool
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct Trace {
+  schema_version : Int32
+  trace_id : String
+  task_id : String
+  trial_index : Int32
+  model : String
+  agent_version : String
+  metadata : Map[String, @json.Json]
+  events : Array[TraceEvent]
+  summary : TraceSummary
+}
+pub fn Trace::equal(Self, Self) -> Bool
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct TraceDiff {
+  baseline_trace_id : String
+  candidate_trace_id : String
+  first_divergence_seq : Int32?
+  delta_steps : Int32
+  delta_tokens : Int32
+  delta_cost_usd : Double
+  delta_errors : Int32
+  entries : Array[TraceDiffEntry]
+}
+pub fn TraceDiff::equal(Self, Self) -> Bool
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) enum TraceDiffEntry {
+  EqualStep(old_seq~ : Int32, new_seq~ : Int32, label~ : String, deltas~ : Array[JsonDelta])
+  DeletedStep(old_seq~ : Int32, label~ : String)
+  InsertedStep(new_seq~ : Int32, label~ : String)
+}
+pub fn TraceDiffEntry::equal(Self, Self) -> Bool
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct TraceEvent {
+  seq : Int32
+  timestamp_ms : Int64
+  span_id : String
+  parent_span_id : String?
+  kind : EventKind
+}
+pub fn TraceEvent::equal(Self, Self) -> Bool
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum TraceFormat {
+  NativeIr
+  OpenAiResponses
+  AnthropicMessages
+  McpJsonRpcLog
+  MariaJsonl
+  OtelGenAi
+  AutoDetect
+}
+pub fn TraceFormat::equal(Self, Self) -> Bool
+
+pub struct TraceIndex {
+  trace : Trace
+  interner : ValueInterner
+  prefix_tokens : FixedArray[Int32]
+  prefix_tool_calls : FixedArray[Int32]
+  prefix_errors : FixedArray[Int32]
+  prefix_chaos : FixedArray[Int32]
+  call_to_result : FixedArray[Int32]
+  result_to_call : FixedArray[Int32]
+  tool_occurrence : FixedArray[Int32]
+  call_signature_hash : FixedArray[UInt64]
+  consecutive_same_call : FixedArray[Int32]
+  consecutive_same_tool : FixedArray[Int32]
+}
+pub fn TraceIndex::build(Trace) -> Self raise TraceError
+pub fn TraceIndex::first_token_exceed_step(Self, Int32) -> Int32?
+pub fn TraceIndex::linked_call(Self, Int32) -> TraceEvent?
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct TraceSummary {
+  total_steps : Int32
+  total_llm_turns : Int32
+  total_tool_calls : Int32
+  total_tool_errors : Int32
+  total_chaos_faults : Int32
+  total_prompt_tokens : Int32
+  total_completion_tokens : Int32
+  total_tokens : Int32
+  total_cost_usd : Double
+  total_latency_ms : Int64
+  passed_oracle : Bool?
+}
+pub fn TraceSummary::equal(Self, Self) -> Bool
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub struct ValId(Int32)
+pub fn ValId::compare(Self, Self) -> Int32
+pub fn ValId::equal(Self, Self) -> Bool
+pub fn ValId::hash(Self) -> Int32
+
+pub struct ValueInterner {
+  // private fields
+}
+pub fn ValueInterner::get(Self, ValId) -> @json.Json?
+pub fn ValueInterner::get_raw(Self, Int32) -> @json.Json?
+pub fn ValueInterner::intern(Self, @json.Json) -> ValId
+pub fn ValueInterner::new() -> Self
+pub fn ValueInterner::size(Self) -> Int32
+
+// Type aliases
+
+// Traits

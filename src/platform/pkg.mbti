@@ -1,0 +1,12 @@
+package "zhanshishan/liweneval/platform"
+
+// Values
+pub fn get_env(String) -> String?
+
+pub fn is_tty() -> Bool
+
+pub fn now_ms() -> Int64
+
+pub fn read_text(String) -> Result[String, String]
+
+pub fn write_text(String, String) -> Result[Unit, String]

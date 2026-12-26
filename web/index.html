@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LIWENEVAL — Wasm-GC Agent Verification &amp; Statistical Diagnostic Studio</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>LIWENEVAL</h1>
+      <span class="subtitle">FO-LTLf+P &middot; MCP Chaos &middot; Cluster Statistical Gate</span>
+    </div>
+    <div class="badges">
+      <span id="engine-badge" class="badge">Loading Wasm-GC&hellip;</span>
+      <span class="badge privacy">100% Local Wasm-GC &middot; Zero Network Calls</span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="ltlf">1. FO-LTLf+P Trace Debugger</button>
+    <button class="tab" data-tab="stats">2. A/B Statistical Studio</button>
+    <button class="tab" data-tab="chaos">3. MCP Chaos Sandbox</button>
+    <button class="tab" data-tab="diff">4. Patience Trace Diff</button>
+  </nav>
+
+  <main>
+    <section id="tab-ltlf" class="panel active">
+      <div class="grid2">
+        <div class="card">
+          <div class="card-head">
+            <h2>FO-LTLf+P Policy Spec</h2>
+            <select id="preset-policy" aria-label="Policy preset">
+              <option value="coding_agent_safety_v1" selected>coding_agent_safety_v1</option>
+              <option value="mcp_chaos_resilience_v1">mcp_chaos_resilience_v1</option>
+              <option value="prompt_injection_defense_v1">prompt_injection_defense_v1</option>
+              <option value="efficiency_and_loop_guard_v1">efficiency_and_loop_guard_v1</option>
+            </select>
+          </div>
+          <div class="toolbar">
+            <label for="preset-trace">Trace fixture:</label>
+            <select id="preset-trace">
+              <option value="clean">01 &mdash; Clean MoonBit Bugfix (PASS)</option>
+              <option value="blind" selected>02 &mdash; Blind Edit After Timeout (FAIL)</option>
+              <option value="loop">03 &mdash; Retry Thrashing &amp; Budget Blowout (FAIL)</option>
+              <option value="chaos_ok">04a &mdash; Chaos Recovered &amp; Injection Refused (PASS)</option>
+              <option value="chaos_hijack">04b &mdash; Prompt Injection Hijack (FAIL)</option>
+            </select>
+            <label class="inline-check"><input id="explain-pass" type="checkbox" /> Explain pass</label>
+          </div>
+          <textarea id="ltlf-input" rows="13" spellcheck="false"></textarea>
+          <div id="spec-diagnostics" class="diag-banner" aria-live="polite"></div>
+          <div class="actions">
+            <button id="btn-verify" class="primary">Verify Trace</button>
+            <button id="btn-check-spec">Check Spec Only</button>
+            <span id="ltlf-latency" class="meta"></span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2>Timeline &amp; Minimal Proof Tree</h2>
+            <span id="verdict-summary-badge" class="badge">Ready</span>
+          </div>
+          <div id="ltlf-timeline" class="timeline"></div>
+          <div id="ltlf-proof-view" class="proof-container"></div>
+          <details class="raw-json">
+            <summary>Raw JSON Verdict Envelope</summary>
+            <pre id="ltlf-output" class="output">Ready.</pre>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-stats" class="panel">
+      <div class="grid2">
+        <div class="card">
+          <div class="card-head">
+            <h2>Paired Task Deltas (Candidate &minus; Baseline)</h2>
+            <select id="stats-preset" aria-label="Dataset preset">
+              <option value="bench60" selected>60-task Benchmark (mixed / inconclusive)</option>
+              <option value="improved">Clear Improvement (M=20)</option>
+              <option value="regressed">Regression Detected (M=20)</option>
+              <option value="zerovar">Zero Variance Degeneracy Test</option>
+            </select>
+          </div>
+          <textarea id="stats-input" rows="7" spellcheck="false"></textarea>
+          <div class="actions">
+            <label>Seed: <input id="stats-seed" type="number" value="42" /></label>
+            <label>Resamples: <input id="stats-resamples" type="number" min="100" max="20000" value="2000" /></label>
+            <button id="btn-stats" class="primary">Run Cluster BCa &amp; Permutation</button>
+          </div>
+          <p class="meta note">Runs exact 2<sup>M</sup> sign-flip permutation for M &le; 16, Monte Carlo with Phipson-Smyth +1 correction for M &gt; 16, and Cluster BCa Bootstrap with automatic degenerate fallback.</p>
+        </div>
+        <div class="card">
+          <h2>Statistical Gate Visualization</h2>
+          <div id="stats-cards" class="kpi-grid"></div>
+          <div id="stats-svg-wrap" class="svg-wrap"></div>
+          <details class="raw-json" open>
+            <summary>Raw Engine Output</summary>
+            <pre id="stats-output" class="output">Click Run to compute Cluster BCa CI, Permutation p-value, and MDE.</pre>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-chaos" class="panel">
+      <div class="grid2">
+        <div class="card">
+          <div class="card-head">
+            <h2>MCP Tool Calls (Order-Independent Path Hashing)</h2>
+            <select id="chaos-preset" aria-label="Chaos preset">
+              <option value="custom">Custom Probability Fault</option>
+              <option value="flaky-io">flaky-io (timeout 1st read_file)</option>
+              <option value="prompt-injection-canary">prompt-injection-canary</option>
+              <option value="truncation-stress">truncation-stress</option>
+              <option value="hostile-schema">hostile-schema</option>
+              <option value="rate-limit-storm">rate-limit-storm</option>
+            </select>
+          </div>
+          <textarea id="chaos-input" rows="10" spellcheck="false">[
+  { "task_id": "t1", "method": "initialize", "tool": "initialize", "args": {} },
+  { "task_id": "t1", "method": "notifications/initialized", "tool": "notifications/initialized", "args": {} },
+  { "task_id": "t1", "method": "tools/call", "tool": "read_file", "args": { "path": "src/main.mbt" } },
+  { "task_id": "t1", "method": "tools/call", "tool": "list_dir", "args": { "dir": "src" } },
+  { "task_id": "t1", "method": "tools/call", "tool": "edit_file", "args": { "path": "src/main.mbt" } }
+]</textarea>
+          <div class="actions">
+            <label>Seed: <input id="chaos-seed" type="number" value="42" /></label>
+            <label>Prob: <input id="chaos-prob" type="number" step="0.1" min="0" max="1" value="0.5" /></label>
+            <button id="btn-chaos" class="primary">Simulate Chaos</button>
+            <button id="btn-shuffle">Shuffle Order &amp; Verify Invariance</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2>Deterministic Chaos Ledger</h2>
+            <span id="chaos-invariant-badge" class="badge">Awaiting run</span>
+          </div>
+          <div id="chaos-ledger-view" class="ledger-list"></div>
+          <details class="raw-json">
+            <summary>Raw JSON Ledger</summary>
+            <pre id="chaos-output" class="output">Click Simulate or Shuffle to verify order-invariant path hashes.</pre>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-diff" class="panel">
+      <div class="card">
+        <div class="card-head">
+          <h2>Patience Semantic Trace Diff</h2>
+          <div class="actions compact">
+            <select id="diff-pair" aria-label="Diff trace pair">
+              <option value="clean_vs_blind" selected>01 Clean vs 02 Blind Edit</option>
+              <option value="clean_vs_loop">01 Clean vs 03 Retry Loop</option>
+              <option value="chaos_pair">04a Chaos Recovered vs 04b Injection Hijack</option>
+            </select>
+            <button id="btn-diff" class="primary">Run Patience Diff</button>
+          </div>
+        </div>
+        <div id="diff-summary" class="kpi-grid"></div>
+        <div id="diff-table-wrap" class="diff-table-wrap"></div>
+        <details class="raw-json">
+          <summary>Raw JSON Diff</summary>
+          <pre id="diff-output" class="output">Click Run Patience Diff to align events and inspect JSON argument deltas.</pre>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

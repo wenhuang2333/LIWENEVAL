@@ -1,0 +1,13 @@
+import {
+  "moonbitlang/core/builtin",
+  "moonbitlang/core/env",
+  "zhanshishan/liweneval/cli",
+}
+
+pkgtype(kind: "executable")
+
+supported_targets = "native"
+
+options(
+  overrides: [ "zhanshishan/liweneval_adapters/native_sys" ],
+)

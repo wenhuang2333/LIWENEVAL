@@ -1,0 +1,52 @@
+name: LIWENEVAL CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  core-4-targets:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [native, wasm, wasm-gc, js]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install MoonBit toolchain
+        run: curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash && echo "$HOME/.moon/bin" >> $GITHUB_PATH
+      - name: Verify formatting & .mbti interface stability
+        if: matrix.target == 'native'
+        run: |
+          moon fmt --check
+          moon info
+          git diff --exit-code -- '*.mbti'
+      - name: Check & Test (${{ matrix.target }})
+        run: |
+          moon check --target ${{ matrix.target }} --deny-warn
+          moon test --target ${{ matrix.target }} --deny-warn
+
+  adapters-cli-wasm-stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install MoonBit & Python scientific oracle deps
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash && echo "$HOME/.moon/bin" >> $GITHUB_PATH
+          pip install numpy scipy
+      - name: Build native adapters CLI (virtual platform override)
+        run: |
+          moon -C adapters check --target native --deny-warn
+          moon -C adapters build --target native --release
+      - name: Run CLI Cram tests
+        run: moon testcli test tests/cli
+      - name: Build Wasm-GC Playground & enforce <120KB gzip budget
+        run: bash scripts/build_web.sh
+      - name: Run Python statistical differential oracle
+        run: |
+          moon build --target native --release
+          python3 scripts/verify_stats.py --binary _build/native/release/build/zhanshishan/liweneval/cmd/liweneval/liweneval.exe

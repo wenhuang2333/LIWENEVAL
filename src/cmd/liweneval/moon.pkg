@@ -1,0 +1,7 @@
+import {
+  "moonbitlang/core/builtin",
+  "moonbitlang/core/env",
+  "zhanshishan/liweneval/cli",
+}
+
+pkgtype(kind: "executable")

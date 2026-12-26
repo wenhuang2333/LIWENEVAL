@@ -1,0 +1,54 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "zhanshishan/liweneval/testing"
+
+import {
+  "moonbitlang/core/json",
+  "zhanshishan/liweneval/core/ltlf",
+  "zhanshishan/liweneval/core/trace",
+  "zhanshishan/liweneval/mcp/chaos",
+  "zhanshishan/liweneval/ports",
+}
+
+// Values
+#callsite(autofill(loc))
+pub fn assert_budget(@trace.Trace, max_steps? : Int32, max_tokens? : Int32, max_errors? : Int32, max_cost_usd? : Double, loc~ : SourceLoc) -> Unit raise
+
+#callsite(autofill(loc))
+pub fn assert_ltlf(@trace.Trace, String, max_fuel? : Int32, loc~ : SourceLoc) -> Unit raise
+
+#callsite(autofill(loc))
+pub fn assert_no_loop(@trace.Trace, max_consecutive? : Int32, detect_abab? : Bool, loc~ : SourceLoc) -> Unit raise
+
+// Errors
+
+// Types and methods
+pub struct MockMcpHarness {
+  // private fields
+}
+pub fn MockMcpHarness::chaos_ledger(Self) -> Array[@chaos.ChaosDecision]
+pub fn MockMcpHarness::finish_trace(Self, @trace.Outcome, answer? : String?) -> @trace.Trace
+pub fn MockMcpHarness::from_cassette_json(String, chaos? : @chaos.ChaosPolicy, task_id? : String) -> Self raise
+pub fn MockMcpHarness::from_fixtures(Map[String, @json.Json], chaos? : @chaos.ChaosPolicy, task_id? : String) -> Self raise @chaos.ChaosError
+pub impl @ports.McpTransport for MockMcpHarness
+
+pub struct StreamingGuardrail {
+  // private fields
+}
+pub fn StreamingGuardrail::finish(Self, max_fuel? : Int32) -> Array[@ltlf.EvalVerdict] raise @ltlf.LtlfError
+pub fn StreamingGuardrail::new(String) -> Self raise @ltlf.LtlfError
+pub fn StreamingGuardrail::on_event(Self, @trace.TraceEvent, max_fuel? : Int32) -> @ltlf.OnlineStatus raise @ltlf.LtlfError
+
+pub struct TraceBuilder {
+  // private fields
+}
+pub fn TraceBuilder::call(Self, String, String, @json.Json) -> Self
+pub fn TraceBuilder::finish(Self, @trace.Outcome, answer? : String?, passed_oracle? : Bool?) -> @trace.Trace
+pub fn TraceBuilder::llm(Self, String, prompt_tokens? : Int32, completion_tokens? : Int32, cost_usd? : Double) -> Self
+pub fn TraceBuilder::new(task_id~ : String, trace_id? : String, model? : String) -> Self
+pub fn TraceBuilder::result_chaos(Self, String, String, String, String) -> Self
+pub fn TraceBuilder::result_ok(Self, String, String, @json.Json) -> Self
+pub fn TraceBuilder::user(Self, String) -> Self
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,48 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "zhanshishan/liweneval/runner"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn expand_matrix(MatrixSpec) -> Array[MatrixCase]
+
+// Errors
+
+// Types and methods
+pub struct BudgetBreaker {
+  max_cost_usd : Double
+  // private fields
+}
+pub fn BudgetBreaker::charge(Self, Double) -> Bool
+pub fn BudgetBreaker::is_tripped(Self) -> Bool
+pub fn BudgetBreaker::new(Double) -> Self
+pub fn BudgetBreaker::spent_usd(Self) -> Double
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct MatrixCase {
+  case_index : Int32
+  task_id : String
+  model : String
+  chaos_profile : String
+  trial_index : Int32
+  derived_seed : UInt64
+}
+pub fn MatrixCase::equal(Self, Self) -> Bool
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct MatrixSpec {
+  base_seed : UInt64
+  task_ids : Array[String]
+  models : Array[String]
+  chaos_profiles : Array[String]
+  trials_per_cell : Int32
+  max_total_cost_usd : Double
+}
+pub fn MatrixSpec::equal(Self, Self) -> Bool
+
+// Type aliases
+
+// Traits

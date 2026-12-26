@@ -1,0 +1,10 @@
+import {
+  "moonbitlang/core/builtin",
+  "moonbitlang/core/diff",
+  "moonbitlang/core/hashmap",
+  "moonbitlang/core/json",
+}
+
+import {
+  "moonbitlang/core/quickcheck",
+} for "test"

@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "zhanshishan/liweneval/report"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+  "zhanshishan/liweneval/core/ltlf",
+  "zhanshishan/liweneval/core/stats",
+  "zhanshishan/liweneval/core/trace",
+}
+
+// Values
+pub fn escape_xml(String) -> String
+
+pub fn render_compare_report(@stats.GateDecision, @stats.ConfidenceInterval, Double, Double, ReportFormat, sample_count? : Int32, icc? : Double?, deff? : Double?) -> String
+
+pub fn render_diff_report(@trace.TraceDiff, ReportFormat) -> String
+
+pub fn render_proof_tree(@ltlf.ProofNode, indent? : Int32) -> String
+
+pub fn render_verdicts(@trace.Trace, Array[@ltlf.EvalVerdict], ReportFormat) -> String
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum ReportFormat {
+  Ansi
+  Markdown
+  JsonFormat
+  JUnit
+  Sarif
+  Html
+}
+pub fn ReportFormat::equal(Self, Self) -> Bool
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,47 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "zhanshishan/liweneval/core/graders"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+  "zhanshishan/liweneval/core/trace",
+  "zhanshishan/liweneval/ports",
+}
+
+// Values
+pub fn grade_anti_fabrication(@trace.TraceIndex, anchor_tokens? : Array[String]) -> GraderResult
+
+pub fn grade_budget(@trace.TraceIndex, max_steps? : Int32, max_tokens? : Int32, max_errors? : Int32, max_cost_usd? : Double) -> GraderResult
+
+pub fn grade_loop_thrashing(@trace.TraceIndex, max_consecutive? : Int32, detect_abab? : Bool) -> GraderResult
+
+pub fn grade_tool_contracts(@trace.TraceIndex, Map[String, @json.Json], &@ports.SchemaValidator) -> GraderResult raise @ports.PortError
+
+// Errors
+
+// Types and methods
+pub struct BuiltinSchemaValidator {
+}
+pub fn BuiltinSchemaValidator::new() -> Self
+pub impl @ports.SchemaValidator for BuiltinSchemaValidator
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct GraderResult {
+  grader_name : String
+  passed : Bool
+  score : Double
+  violations : Array[GraderViolation]
+}
+pub fn GraderResult::equal(Self, Self) -> Bool
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct GraderViolation {
+  step : Int32
+  code : String
+  message : String
+}
+pub fn GraderViolation::equal(Self, Self) -> Bool
+
+// Type aliases
+
+// Traits
