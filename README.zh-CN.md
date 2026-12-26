@@ -54,8 +54,14 @@ bash scripts/check_all.sh
 可通过配套的零编译 Bundle 插件 [wenhuang2333/LIWENEVAL-dsh](https://github.com/wenhuang2333/LIWENEVAL-dsh) 将 LIWENEVAL 原位嵌入 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（`dsh >=0.2.2 <0.3.0`）：
 
 ```bash
+# 通过 npm 安装（推荐，包名须全小写）
+dsh plugin --profile web add liweneval-dsh
+
+# 或直接从 GitHub 安装
 dsh plugin --profile web add github:wenhuang2333/LIWENEVAL-dsh
 ```
+
+DSH Discover 索引源：`https://raw.githubusercontent.com/wenhuang2333/LIWENEVAL-dsh/market/index.json`
 
 - **实时 RV-LTLf 护栏（`ctx.tools.guard()`）**：自动将 DSH `session/event` 无损录制成脱敏的规范化轨迹 IR，并在工具派发前执行非破坏性投机前瞻校验（默认 `shadow` 模式，可通过 `/eval-policy mode enforce` 热切换至硬拦截）。
 - **19 导出预编译 MoonBit ESM 内核**：在原有 6 导出基础上扩展有状态 `monitor_{create,feed,probe,finish,destroy}`、6 格式轨迹导入、秘密/UUID 规范化、4 个确定性 Grader + 内置 JSON Schema 校验、全量聚类感知统计与 Pareto 门禁、5 种混沌预设 + `apply_fault_to_output` 以及 6 格式防 XSS 报告渲染，无需外部二进制或构建脚本。

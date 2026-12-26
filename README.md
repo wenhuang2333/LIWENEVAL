@@ -54,8 +54,14 @@ Or run the native full CLI against fixture files:
 Embed LIWENEVAL directly inside [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh >=0.2.2 <0.3.0`) via the companion zero-build bundle [wenhuang2333/LIWENEVAL-dsh](https://github.com/wenhuang2333/LIWENEVAL-dsh):
 
 ```bash
+# npm (recommended — lowercase package name)
+dsh plugin --profile web add liweneval-dsh
+
+# Or directly from GitHub
 dsh plugin --profile web add github:wenhuang2333/LIWENEVAL-dsh
 ```
+
+DSH Discover index source: `https://raw.githubusercontent.com/wenhuang2333/LIWENEVAL-dsh/market/index.json`
 
 - **Live RV-LTLf Guardrail (`ctx.tools.guard()`)**: Automatically records DSH `session/event` into redacted Canonical Trace IR and performs non-mutating speculative pre-dispatch checks (`shadow` by default; hot-switch to `enforce` via `/eval-policy mode enforce`).
 - **19-Export Prebuilt MoonBit ESM Kernel**: Adds stateful `monitor_{create,feed,probe,finish,destroy}`, 6-format trace import, secret/UUID canonicalization, all 4 deterministic graders + JSON Schema validator, full cluster stats & Pareto gate, 5 chaos presets + `apply_fault_to_output`, and 6-format XSS-escaped report rendering — zero external binaries or build scripts.
