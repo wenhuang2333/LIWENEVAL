@@ -48,3 +48,15 @@ bash scripts/check_all.sh
 - **43 / 43** 个特殊函数测试点与 `scipy.special` 误差在 `1e-12` 以内；**12 / 12** 个在线 CLI 置换检验误差为 `0.0e+00`。
 - **聚类原假设 H0 一类错误率校准（1,000 次试验，M=50，R=5）**：任务聚类 = **5.0%** vs 朴素 i.i.d. = **16.0%**。
 - **Cluster BCa Bootstrap（M=500，B=5,000）**：**8.75 ms**（MoonBit CLI）vs **266.84 ms**（Python 3.12）= **30.48× 加速**。
+
+## DeepSeek Harness 插件（`LIWENEVAL-dsh`）
+
+可通过配套的零编译 Bundle 插件 [wenhuang2333/LIWENEVAL-dsh](https://github.com/wenhuang2333/LIWENEVAL-dsh) 将 LIWENEVAL 原位嵌入 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（`dsh >=0.2.2 <0.3.0`）：
+
+```bash
+dsh plugin --profile web add github:wenhuang2333/LIWENEVAL-dsh
+```
+
+- **实时 RV-LTLf 护栏（`ctx.tools.guard()`）**：自动将 DSH `session/event` 无损录制成脱敏的规范化轨迹 IR，并在工具派发前执行非破坏性投机前瞻校验（默认 `shadow` 模式，可通过 `/eval-policy mode enforce` 热切换至硬拦截）。
+- **19 导出预编译 MoonBit ESM 内核**：在原有 6 导出基础上扩展有状态 `monitor_{create,feed,probe,finish,destroy}`、6 格式轨迹导入、秘密/UUID 规范化、4 个确定性 Grader + 内置 JSON Schema 校验、全量聚类感知统计与 Pareto 门禁、5 种混沌预设 + `apply_fault_to_output` 以及 6 格式防 XSS 报告渲染，无需外部二进制或构建脚本。
+- **工具、命令与技能**：提供 7 个面向模型的 `liweneval_*` 工具、8 个零模型 token 的 `/eval-*` 斜杠命令、KV-Cache 恒定静态提示词、内置 `liweneval-verify` 技能、2 套 DSH 原生 + 4 套经典 `.ltlf` 策略包，以及默认禁用的可选 `liweneval-chaos-hook` 故障注入钩子。

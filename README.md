@@ -48,3 +48,15 @@ Or run the native full CLI against fixture files:
 - **43 / 43** special function points match `scipy.special` within `1e-12`; **12 / 12** live CLI permutation tests exact to `0.0e+00`.
 - **Clustered H0 Type-I Calibration (1,000 trials, M=50, R=5)**: task-cluster = **5.0%** vs naive i.i.d. = **16.0%**.
 - **Cluster BCa Bootstrap (M=500, B=5,000)**: **8.75 ms** (MoonBit CLI) vs **266.84 ms** (Python 3.12) = **30.48× faster**.
+
+## DeepSeek Harness Plugin (`LIWENEVAL-dsh`)
+
+Embed LIWENEVAL directly inside [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh >=0.2.2 <0.3.0`) via the companion zero-build bundle [wenhuang2333/LIWENEVAL-dsh](https://github.com/wenhuang2333/LIWENEVAL-dsh):
+
+```bash
+dsh plugin --profile web add github:wenhuang2333/LIWENEVAL-dsh
+```
+
+- **Live RV-LTLf Guardrail (`ctx.tools.guard()`)**: Automatically records DSH `session/event` into redacted Canonical Trace IR and performs non-mutating speculative pre-dispatch checks (`shadow` by default; hot-switch to `enforce` via `/eval-policy mode enforce`).
+- **19-Export Prebuilt MoonBit ESM Kernel**: Adds stateful `monitor_{create,feed,probe,finish,destroy}`, 6-format trace import, secret/UUID canonicalization, all 4 deterministic graders + JSON Schema validator, full cluster stats & Pareto gate, 5 chaos presets + `apply_fault_to_output`, and 6-format XSS-escaped report rendering — zero external binaries or build scripts.
+- **Tools, Slash Commands & Skill**: 7 model-facing `liweneval_*` tools, 8 zero-token `/eval-*` slash commands, static KV-cache-safe prompt guidance, bundled `liweneval-verify` skill, 2 DSH-native + 4 classic `.ltlf` policies, and an opt-in `liweneval-chaos-hook` (disabled by default).
