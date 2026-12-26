@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.1] - 2026-12-26
+
+### Fixed
+- Fixed `moon.mod` `repository` metadata URL to `https://github.com/wenhuang2333/LIWENEVAL`.
+
 ## [0.1.0] - 2026-12-26
 
 ### Added

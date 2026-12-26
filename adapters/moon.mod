@@ -9,6 +9,6 @@ license = "Apache-2.0"
 description = "Native OS platform adapter and ecosystem bridges (colmugx/mcp, colmugx/json-schema, weopqrst/mooncassette) for zhanshishan/liweneval."
 
 import {
-  "zhanshishan/liweneval@0.1.0",
+  "zhanshishan/liweneval@0.1.1",
   "moonbitlang/x@0.5.10",
 }

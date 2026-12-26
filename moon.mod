@@ -1,12 +1,12 @@
 name = "zhanshishan/liweneval"
 
-version = "0.1.0"
+version = "0.1.1"
 
 source = "src"
 
 readme = "README.md"
 
-repository = "https://github.com/zhanshishan/liweneval"
+repository = "https://github.com/wenhuang2333/LIWENEVAL"
 
 license = "Apache-2.0"
 
