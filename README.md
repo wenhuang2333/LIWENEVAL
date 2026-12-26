@@ -1,5 +1,7 @@
 # LIWENEVAL
 
+English | [简体中文](README.zh-CN.md)
+
 **Pure MoonBit deterministic AI Agent trajectory verification (`FO-LTLf+P`), MCP protocol chaos state machine, and cluster-aware statistical regression gate.**
 
 - **Package**: `zhanshishan/liweneval` on `mooncakes.io` · **Repository**: [wenhuang2333/LIWENEVAL](https://github.com/wenhuang2333/LIWENEVAL)
