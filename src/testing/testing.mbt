@@ -1,11 +1,11 @@
 ///|
 /// Fluent builder for constructing canonical test traces inside `*_test.mbt` suites.
-pub struct TraceBuilder {
-  priv trace_id : String
-  priv task_id : String
-  priv model : String
-  priv events : Array[@trace.TraceEvent]
-  priv mut next_ts : Int64
+struct TraceBuilder {
+  trace_id : String
+  task_id : String
+  model : String
+  events : Array[@trace.TraceEvent]
+  mut next_ts : Int64
 }
 
 ///|
@@ -209,11 +209,11 @@ pub fn assert_no_loop(
 
 ///|
 /// Zero-network deterministic in-memory MCP Chaos Harness implementing `@ports.McpTransport`.
-pub struct MockMcpHarness {
-  priv task_id : String
-  priv fixtures : @hashmap.HashMap[String, Json]
-  priv machine : @chaos.McpChaosMachine
-  priv builder : TraceBuilder
+struct MockMcpHarness {
+  task_id : String
+  fixtures : @hashmap.HashMap[String, Json]
+  machine : @chaos.McpChaosMachine
+  builder : TraceBuilder
 }
 
 ///|
@@ -263,8 +263,8 @@ pub fn MockMcpHarness::from_cassette_json(
 
 ///|
 /// Streaming online guardrail wrapping RV-LTLf `OnlineMonitor` instances for every rule in a pack.
-pub struct StreamingGuardrail {
-  priv monitors : Array[@ltlf.OnlineMonitor]
+struct StreamingGuardrail {
+  monitors : Array[@ltlf.OnlineMonitor]
 }
 
 ///|

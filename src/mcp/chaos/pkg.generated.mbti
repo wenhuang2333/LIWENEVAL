@@ -100,9 +100,7 @@ pub(all) struct IntRange {
 }
 pub fn IntRange::equal(Self, Self) -> Bool
 
-pub struct McpChaosMachine {
-  // private fields
-}
+type McpChaosMachine
 pub fn McpChaosMachine::ledger(Self) -> Array[ChaosDecision]
 pub fn McpChaosMachine::new(ChaosPolicy) -> Self raise ChaosError
 pub fn McpChaosMachine::phase(Self) -> SessionPhase

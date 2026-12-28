@@ -120,12 +120,12 @@ pub extend ChaosDecision with Eq::{equal}
 
 ///|
 /// Pure deterministic MCP JSON-RPC 2.0 chaos state machine (zero I/O, 4-backend exact).
-pub struct McpChaosMachine {
-  priv policy : ChaosPolicy
-  priv mut phase : SessionPhase
-  priv mut step_counter : Int32
-  priv tool_counts : @hashmap.HashMap[String, Int32]
-  priv ledger : Array[ChaosDecision]
+struct McpChaosMachine {
+  policy : ChaosPolicy
+  mut phase : SessionPhase
+  mut step_counter : Int32
+  tool_counts : @hashmap.HashMap[String, Int32]
+  ledger : Array[ChaosDecision]
 }
 
 ///|
