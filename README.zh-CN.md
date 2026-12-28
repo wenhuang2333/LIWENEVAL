@@ -24,7 +24,6 @@
 - `src/report` / `src/runner` / `src/cli` / `src/cmd/liweneval` — 多格式报告（ANSI/MD/JSON/JUnit/SARIF/HTML，含严格 XML 与 `<script>` 转义）、矩阵运行器，以及基于 `core/argparse` 的 CLI（`verify`、`check-spec`、`diff`、`compare`、`chaos`、`run`、`report`）。
 - `src/ffi/wasm` 与 `web/` — 外部库 Wasm-GC/JS 桥接层（6 个 `#export_name` JSON 信封导出函数）与交互式 4 标签页浏览器诊断工作台。
 - `adapters/` — 工作区伴随模块（`zhanshishan/liweneval_adapters`），使用真实宿主机文件系统（`moonbitlang/x/fs`）覆盖 `platform`，用于构建 `liweneval_full`。
-- `docs/` — [架构说明](docs/architecture.md)、[FO-LTLf+P 规范](docs/ltlf-spec.md)、[统计方法论](docs/stats-methodology.md)、[基准测试](docs/benchmarks.md) 与 [已知限制](docs/limitations.md)（英文）。
 
 ## 快速验证
 

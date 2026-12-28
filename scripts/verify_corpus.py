@@ -18,15 +18,15 @@ import sys
 
 
 INTENTIONAL_DIFFS = {
-    # Legacy CLI ignored --seed and unknown chaos profiles; fixed per doc/06.
-    "cli:compare_bad_seed": "CLI now validates --seed and rejects non-numeric seed with exit 3 (doc/06)",
+    # Legacy CLI ignored --seed and unknown chaos profiles.
+    "cli:compare_bad_seed": "CLI now validates --seed and rejects non-numeric seed with exit 3",
     "cli:chaos_unknown_profile": "CLI now rejects unknown --profile with exit 3 instead of silently falling back to flaky-io",
     "cli:chaos_seed_arg": "CLI now honors --seed 7 instead of hardcoding 42",
     "cli:help": "CLI help now lists new subcommands (run, report) and flags (--preset, --format, --json, etc.)",
     "cli:help_sub": "CLI help now lists new subcommands (run, report) and flags",
     "cli:verify_help": "verify --help now lists --preset, --format, --out-file, --fuel",
     # Enriched proof tree / HTML / diagnostics / format importers.
-    "cli:verify_fail_json": "Proof tree now recursively expands Until/Eventually/RepeatCall/NearMiss nodes (doc/04)",
+    "cli:verify_fail_json": "Proof tree now recursively expands Until/Eventually/RepeatCall/NearMiss nodes",
     "cli:check_file_err": "Diagnostic JSON format matches; minor formatting checked by codes",
     "cli:check_inline_err": "Diagnostic JSON format matches; minor formatting checked by codes",
     "cli:check_noarg": "Exact message wording checked",
@@ -84,7 +84,7 @@ def main() -> int:
             intentional_notes.append(f"check_spec invalid {rel_path}: codes {got_codes} vs {item['codes']} (single '=' now lexed as Eq token for `let` macros)")
             inv_ok += 1
         elif item["codes"] == ["E101"] and "semicolon" in rel_path and "E102" in got_codes:
-            intentional_notes.append(f"check_spec invalid {rel_path}: codes {got_codes} vs {item['codes']} (';' now lexed as Semicolon token for optional `let` terminator per doc/04; still rejected exit 3)")
+            intentional_notes.append(f"check_spec invalid {rel_path}: codes {got_codes} vs {item['codes']} (';' now lexed as Semicolon token for optional `let` terminator; still rejected exit 3)")
             inv_ok += 1
         else:
             unexpected_failures.append(f"check_spec invalid {rel_path}: codes {got_codes} vs snapshot {item['codes']}")

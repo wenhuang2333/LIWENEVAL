@@ -24,7 +24,6 @@ English | [简体中文](README.zh-CN.md)
 - `src/report` / `src/runner` / `src/cli` / `src/cmd/liweneval` — Multi-format reports (ANSI/MD/JSON/JUnit/SARIF/HTML with strict XML & `<script>` escaping), matrix runner, and `core/argparse` CLI (`verify`, `check-spec`, `diff`, `compare`, `chaos`, `run`, `report`).
 - `src/ffi/wasm` & `web/` — Foreign-library Wasm-GC/JS bridge (6 `#export_name` JSON-envelope exports) and interactive 4-tab browser diagnostic studio.
 - `adapters/` — Workspace companion module (`zhanshishan/liweneval_adapters`) overriding `platform` with real host filesystem (`moonbitlang/x/fs`) for `liweneval_full`.
-- `docs/` — [Architecture](docs/architecture.md), [FO-LTLf+P Spec](docs/ltlf-spec.md), [Statistical Methodology](docs/stats-methodology.md), [Benchmarks](docs/benchmarks.md), and [Limitations](docs/limitations.md).
 
 ## Quick Verification
 

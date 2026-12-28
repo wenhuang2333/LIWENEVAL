@@ -1,9 +1,16 @@
 _build/
 .mooncakes/
 web/dist/
+doc/
+docs/
 coverage.txt
 uncovered.log
 *.log
+*.tmp
 .DS_Store
 __pycache__/
 .venv/
+.env
+.env.*
+*.pem
+*.key

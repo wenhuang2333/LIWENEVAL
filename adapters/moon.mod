@@ -6,7 +6,7 @@ source = "src"
 
 license = "Apache-2.0"
 
-description = "Native OS platform adapter and ecosystem bridges (colmugx/mcp, colmugx/json-schema, weopqrst/mooncassette) for zhanshishan/liweneval."
+description = "Native OS platform adapter (moonbitlang/x/fs) for zhanshishan/liweneval."
 
 import {
   "zhanshishan/liweneval@0.1.1",

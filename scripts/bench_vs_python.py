@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Quantitative performance benchmark comparing LIWENEVAL (Native & Wasm-GC/JS)
-against pure Python 3.12 baseline across B1-B5 workloads from doc/08.
+against pure Python 3.12 baseline across B1-B5 workloads.
 """
 import argparse
 import gzip

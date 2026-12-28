@@ -65,7 +65,7 @@ test "jsonpath supports slices, descendant wildcards, and union selectors" {
 }
 
 ///|
-test "regex supports (?i), {m,n} quantifiers, \\W/\\S, and secret patterns from doc/10" {
+test "regex supports (?i), {m,n} quantifiers, \\W/\\S, and secret patterns" {
   let ci = @expr.compile_regex("(?i)canary_inject_")
   assert_eq(ci.is_match("found CANARY_INJECT_01 here"), true)
   assert_eq(ci.is_match("clean output"), false)
