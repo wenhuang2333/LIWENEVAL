@@ -210,9 +210,7 @@ pub fn ValId::compare(Self, Self) -> Int32
 pub fn ValId::equal(Self, Self) -> Bool
 pub fn ValId::hash(Self) -> Int32
 
-pub struct ValueInterner {
-  // private fields
-}
+type ValueInterner
 pub fn ValueInterner::get(Self, ValId) -> @json.Json?
 pub fn ValueInterner::get_raw(Self, Int32) -> @json.Json?
 pub fn ValueInterner::intern(Self, @json.Json) -> ValId

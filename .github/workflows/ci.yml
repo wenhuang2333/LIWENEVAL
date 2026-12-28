@@ -25,7 +25,7 @@ jobs:
         run: |
           moon fmt --check
           moon info
-          git diff --exit-code -- '*.mbti'
+          git diff -I'^// Generated ' --exit-code -- '*.mbti'
       - name: Check & Test (${{ matrix.target }})
         run: |
           moon check --target ${{ matrix.target }} --deny-warn

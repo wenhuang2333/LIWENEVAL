@@ -1,9 +1,9 @@
 ///|
 /// Stateful RV-LTLf three-valued online prefix monitor for live streaming guardrails.
-pub struct OnlineMonitor {
-  priv rule : CompiledRule
-  priv events : Array[@trace.TraceEvent]
-  priv mut status : OnlineStatus
+struct OnlineMonitor {
+  rule : CompiledRule
+  events : Array[@trace.TraceEvent]
+  mut status : OnlineStatus
 }
 
 ///|

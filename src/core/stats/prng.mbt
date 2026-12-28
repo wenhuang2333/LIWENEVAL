@@ -15,11 +15,11 @@ pub fn u64_to_unit_double(h : UInt64) -> Double {
 
 ///|
 /// Deterministic Xoshiro256++ PRNG seeded via SplitMix64 for reproducible bootstrap and permutations.
-pub struct Xoshiro256PlusPlus {
-  priv mut s0 : UInt64
-  priv mut s1 : UInt64
-  priv mut s2 : UInt64
-  priv mut s3 : UInt64
+struct Xoshiro256PlusPlus {
+  mut s0 : UInt64
+  mut s1 : UInt64
+  mut s2 : UInt64
+  mut s3 : UInt64
 }
 
 ///|

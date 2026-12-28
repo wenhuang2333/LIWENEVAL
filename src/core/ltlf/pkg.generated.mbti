@@ -118,9 +118,7 @@ pub(all) enum FieldConstraint {
 }
 pub fn FieldConstraint::equal(Self, Self) -> Bool
 
-pub struct OnlineMonitor {
-  // private fields
-}
+type OnlineMonitor
 pub fn OnlineMonitor::feed(Self, @trace.TraceEvent, max_fuel? : Int32) -> OnlineStatus raise LtlfError
 pub fn OnlineMonitor::finish_trace(Self, max_fuel? : Int32) -> EvalVerdict raise LtlfError
 pub fn OnlineMonitor::new(CompiledRule) -> Self

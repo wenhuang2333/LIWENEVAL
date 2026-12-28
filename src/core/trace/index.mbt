@@ -1,9 +1,9 @@
 ///|
 /// Trace-local active domain interner mapping canonical JSON values to dense integer `ValId`s.
-pub struct ValueInterner {
-  priv str_to_id : @hashmap.HashMap[String, ValId]
-  priv id_to_val : Array[Json]
-  priv id_to_hash : Array[UInt64]
+struct ValueInterner {
+  str_to_id : @hashmap.HashMap[String, ValId]
+  id_to_val : Array[Json]
+  id_to_hash : Array[UInt64]
 }
 
 ///|

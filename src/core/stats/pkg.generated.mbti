@@ -133,9 +133,7 @@ pub(all) struct TaskCluster {
 }
 pub fn TaskCluster::equal(Self, Self) -> Bool
 
-pub struct Xoshiro256PlusPlus {
-  // private fields
-}
+type Xoshiro256PlusPlus
 pub fn Xoshiro256PlusPlus::from_seed(UInt64) -> Self
 pub fn Xoshiro256PlusPlus::next_double(Self) -> Double
 pub fn Xoshiro256PlusPlus::next_index(Self, Int32) -> Int32
